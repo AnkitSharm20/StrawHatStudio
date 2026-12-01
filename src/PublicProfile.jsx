@@ -32,7 +32,7 @@ export default function PublicProfile({user,notify}){
   setStats({posts:postCount.count||0,replies:replyCount.count||0,followers:followerCount.count||0,following:followingCount.count||0});
   setPosts(postRows.data||[]);setFollowing(!!followRow.data);setLoading(false);
  })();return()=>{active=false}},[routeUsername,user?.id]);
- const toggleFollow=async()=>{if(!user){notify('Sign in with Discord to follow crew members.');return}if(!profile||busy)return;setBusy(true);
+ const toggleFollow=async()=>{if(!user){notify('Sign in to follow crew members.');return}if(!profile||busy)return;setBusy(true);
   const result=following?await supabase.from('community_follows').delete().eq('follower_id',user.id).eq('followed_id',profile.id):await supabase.from('community_follows').insert({follower_id:user.id,followed_id:profile.id});
   setBusy(false);if(result.error){notify(result.error.message);return}setFollowing(!following);setStats(v=>({...v,followers:Math.max(0,v.followers+(following?-1:1))}));notify(following?'Unfollowed member':'Following member');
  };
